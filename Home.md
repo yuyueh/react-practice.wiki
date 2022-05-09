@@ -4,7 +4,7 @@
 
 1. 參考[步驟](https://www.linkedin.com/pulse/setup-reactjs-typescript-tailwind-css-koji-kanao/?trk=articles_directory)
 
-2. 透過 [craco](https://github.com/gsoft-inc/craco) 覆蓋 create-react-app 配置而不需 effect
+2. 透過 [craco](https://github.com/gsoft-inc/craco) 覆蓋 create-react-app 配置而不需 eject
 
 3. 依照文章中第四步設定 craco.config.js 會出現以下錯誤
 ```cmd
