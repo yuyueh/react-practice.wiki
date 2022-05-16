@@ -21,3 +21,32 @@ UnhandledPromiseRejectionWarning: TypeError: match.loader.options.plugins is not
 2. 再到 repo 設定環境變數，[這邊](https://github.com/yuyueh/react-practice/settings/secrets/actions)
 
 3. development.yml 透過 ${{secrets.key_name}} 取值
+
+## Week 2 - JSX, Rending element, Component
+
+1. JSX 預設防範注入攻擊
+
+2. Babel 將 JSX 編譯為呼叫 React.createElement()
+```jsx
+const element = (
+  <h1 className="greeting">
+    Hello, World!
+  </h1>
+);
+```
+```js
+const element = React.createElement(
+  'h1',
+  {className: 'greeting'},
+  'Hello, World!'
+);
+```
+最後 createElement 會回傳 VNode
+
+3. React element 是 immutable 的。如果直接修改會噴錯
+
+4. Component 分為 unction Component 與 Class Component
+
+5. 當一個 element 為小寫字母開頭時，它就會指向內建的 component，例如 <div> 或 <span> 會生產成字串 'div' 或 'span' 並傳遞給 React.createElement。像 <Foo /> 大寫字母開頭的 element 會編譯成 React.createElement(Foo) 並且在你的 JavaScript 檔案裡對應自定義或導入的 component。
+
+6. react 17 or 18 以上已不用特別 import react
