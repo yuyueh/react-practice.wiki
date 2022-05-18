@@ -50,3 +50,12 @@ const element = React.createElement(
 5. 當一個 element 為小寫字母開頭時，它就會指向內建的 component，例如 <div> 或 <span> 會生產成字串 'div' 或 'span' 並傳遞給 React.createElement。像 <Foo /> 大寫字母開頭的 element 會編譯成 React.createElement(Foo) 並且在你的 JavaScript 檔案裡對應自定義或導入的 component。
 
 6. react 17 or 18 以上已不用特別 import react
+
+7. React source code 
+注意下圖768行，prop 會被 react 做 [Object.freeze](https://developer.mozilla.org/zh-TW/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze)
+
+![](https://i.imgur.com/FiRQQd5.jpg)
+
+因此修改 prop 的值會報錯(但解構後不受影響)
+
+![](https://i.imgur.com/NDhyrDD.jpg)
