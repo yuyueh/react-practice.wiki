@@ -59,3 +59,88 @@ const element = React.createElement(
 因此修改 prop 的值會報錯(但解構後不受影響)
 
 ![](https://i.imgur.com/NDhyrDD.jpg)
+
+## Week 3 - State, Event
+
+1. 不要直接修改 State
+
+2. State 的更新可能是非同步的
+```js
+this.setState((state, props) => ({
+  counter: state.counter + props.increment
+}));
+```
+
+3. State 的更新將會被 Merge
+```js
+  constructor(props) {
+    super(props);
+    this.state = {
+      posts: [],
+      comments: []
+    };
+  }
+
+  componentDidMount() {
+    fetchPosts().then(response => {
+      this.setState({
+        posts: response.posts
+      });
+    });
+
+    fetchComments().then(response => {
+      this.setState({
+        comments: response.comments
+      });
+    });
+  }
+```
+
+4. 事件的名稱在 React 中都是 camelCase，而在 HTML DOM 中則是小寫
+
+5. 事件 this
+```js
+class LoggingButton extends React.Component {
+  handleClick() {
+    console.log('this is:', this);
+  }
+
+  render() {
+    // 這個語法確保 `this` 是在 handleClick 中被綁定：
+    // 這個語法的問題是每一次 LoggingButton render 的時候，就會建立一個不同的 callback。大多時候，這是無所謂的。
+    // 然而，如果這個 callback 被當作一個 prop 傳給下層的 component 的話，其他的 component 也許會做些多餘的 re-render。原則上來說，
+    // 我們建議在 constructor 內綁定，或使用 class field 語法，以避免這類的性能問題。
+    return (
+      <button onClick={() => this.handleClick()}>
+        Click me
+      </button>
+    );
+  }
+}
+
+// good
+class Toggle extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {isToggleOn: true};
+
+    // 為了讓 `this` 能在 callback 中被使用，這裡的綁定是必要的：
+    // good
+    this.handleClick = this.handleClick.bind(this);
+  }
+
+  handleClick() {
+    this.setState(prevState => ({
+      isToggleOn: !prevState.isToggleOn
+    }));
+  }
+
+  render() {
+    return (
+      <button onClick={this.handleClick}>
+        {this.state.isToggleOn ? 'ON' : 'OFF'}
+      </button>
+    );
+  }
+}
+```
